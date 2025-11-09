@@ -1,0 +1,61 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patrullaje — UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="welcome" class="welcome">
+    <div class="card">
+      <h1>Patrullaje Cono Sur</h1>
+      <p>Planifica rutas por distrito y visualiza cada patrulla con zoom y desplazamiento.</p>
+      <button id="enterBtn">Entrar</button>
+    </div>
+  </div>
+
+  <header class="app-header" style="display:none" id="topbar">
+    <div class="brand">Visor de Rutas</div>
+    <form id="configForm" class="controls" autocomplete="off">
+      <label>Distrito:
+        <select id="district">
+          <option value="chorrillos">Chorrillos</option>
+          <option value="san_juan_de_miraflores">San Juan de Miraflores</option>
+          <option value="villa_el_salvador">Villa El Salvador</option>
+          <option value="villa_maria_del_triunfo">Villa María del Triunfo</option>
+        </select>
+      </label>
+      <label>Patrullas (15–80):
+        <input id="count" type="number" min="15" max="80" value="20" />
+      </label>
+      <button type="submit" id="calcBtn">Calcular</button>
+      <button type="button" id="showCombined">Mapa combinado</button>
+    </form>
+  </header>
+
+  <main class="app-main" id="layout" style="display:none">
+    <aside class="sidebar">
+      <div class="sidebar-header"><strong>Patrullas</strong></div>
+      <nav id="patrolList" class="patrol-list"></nav>
+      <div class="nav-buttons">
+        <button id="prevBtn">Prev</button>
+        <button id="nextBtn">Next</button>
+      </div>
+    </aside>
+    <section class="viewer">
+      <div id="viewerHeader" class="viewer-header"></div>
+      <div class="viewer-frame">
+        <iframe id="routeFrame" title="Ruta" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer" id="footer" style="display:none">
+    Backend en <code>http://127.0.0.1:8000</code> (Flask). Inicia con <code>python server.py</code>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
